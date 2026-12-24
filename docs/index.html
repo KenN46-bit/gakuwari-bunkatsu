@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学割×分割きっぷ｜JRの最安の買い方を計算</title>
+<meta name="description" content="学割を使える人のための、JR乗車券の分割計算。どの駅で切り、どの1枚に学割を使えば最安かを全駅の組み合わせから求めます。">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>学割<span>×</span>分割きっぷ</h1>
+  <p>どの駅で切って、どの1枚に学割を使えば一番安いか。駅の組み合わせをすべて計算して答えます。</p>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <div class="stations">
+      <div class="field"><label for="from">乗車駅</label><input id="from" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="from-list" placeholder="例：名古屋" enterkeyhint="next"><ul id="from-list" role="listbox" hidden></ul></div>
+      <button type="button" id="swap" aria-label="乗車駅と降車駅を入れ替える">⇄</button>
+      <div class="field"><label for="to">降車駅</label><input id="to" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="to-list" placeholder="例：大阪" enterkeyhint="search"><ul id="to-list" role="listbox" hidden></ul></div>
+      <button type="submit" id="go">最安を計算</button>
+    </div>
+    <details>
+      <summary>経路の条件を指定する</summary>
+      <div class="more">
+        <div class="field"><label for="via">必ず通る駅（なくても可）</label><input id="via" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="via-list" placeholder="例：米原"><ul id="via-list" role="listbox" hidden></ul></div>
+        <label class="check"><input type="checkbox" id="company"> JRと通しで買える第三セクター線も通る</label>
+      </div>
+    </details>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <div id="progress" hidden><div class="bar"><i></i></div><p></p></div>
+  <section id="result" aria-live="polite" hidden></section>
+  <section class="about" id="about">
+    <h2>学割で切り方が変わる理由</h2>
+    <p>学割は、片道の営業キロが100キロを超えるきっぷだけが2割引になります。短く切ると分割の得は増えますが、学割は消えます。そのため、大人の最安と学割の最安では切る駅が違います。このサイトは1枚ごとに学割の可否を判定し、全体で一番安い組み合わせを選びます。</p>
+    <h2>買う前に</h2>
+    <ul>
+      <li>金額は乗車券のみです。特急券などは含みません。購入前に、窓口や券売機で金額を必ず確かめてください。</li>
+      <li>学割証は、1枚で片道の割引乗車券を2枚まで同時に買えます（2026年3月14日から）。</li>
+      <li>切った駅で降りる必要はありません。乗る区間のきっぷを全部持っていれば、そのまま乗り通せます。</li>
+      <li>払い戻しの手数料は、きっぷ1枚ごとにかかります。予定が変わりそうなら枚数を抑えると安心です。</li>
+      <li>候補の経路は距離と乗り換えから選んでいます。所要時間や列車の接続は考えていません。</li>
+      <li>大都市近郊区間などの特例で、さらに安い経路のきっぷが使える場合があります。BRTには対応していません。</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>個人が作った非公式の計算ツールです。JR各社とは関係ありません。<span id="version"></span></p>
+  <p>運賃計算に <a href="https://github.com/farert">Farert</a> を使っています（駅間距離の誤りを一部修正）。このサイトは <a href="LICENSE.txt">AGPL-3.0</a> で公開しています（<a href="https://github.com/KenN46-bit/gakuwari-bunkatsu">ソースコード</a>）。</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
